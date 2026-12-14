@@ -26,8 +26,11 @@ def inspection():
     remove_duplicates1 =finops_data.drop_duplicates()
     print("Cost Usage :",remove_duplicates ,"\nFinops data :",remove_duplicates1)
     
+    print("cost usage :")
     print(cost_usage.isnull().sum())
     print(finops_data.isnull().sum())
+    
+    
     
     
 inspection()

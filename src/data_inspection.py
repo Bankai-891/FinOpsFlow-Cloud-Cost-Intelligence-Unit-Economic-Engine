@@ -22,15 +22,13 @@ def inspection():
     print(Dt_fo)
     
     print("Remove duplicates:")
-    remove_duplicates =cost_usage.drop_duplicates()
-    remove_duplicates1 =finops_data.drop_duplicates()
+    remove_duplicates =cost_usage.drop_duplicates().sum()
+    remove_duplicates1 =finops_data.drop_duplicates().sum()
     print("Cost Usage :",remove_duplicates ,"\nFinops data :",remove_duplicates1)
     
     print("cost usage :")
     print(cost_usage.isnull().sum())
     print(finops_data.isnull().sum())
-    
-    
     
     
 inspection()

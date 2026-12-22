@@ -1,15 +1,24 @@
 import pandas as pd
 from pathlib import Path
 
-based_dir=Path("finops_cleaned.csv").resolve().parent[1]
-processed_dir= based_dir/"data"/"Processed"
+BASE_DIR =Path("d:\FinOpsFlow-Cloud-Cost-Intelligence-Unit-Economic-Engine\src\focus_standerditation.py").resolve().parents[1]
+
+PROCESSED_DIR = BASE_DIR / "data" / "Processed"
+
+OUTPUT_FILE = PROCESSED_DIR / "cloud_costs_focus.csv"
 COST_USAGE_MAPPING = {
-    # "Your AWS cost column": "BilledCost",
-    cost_usage :"usage_amount",
-    unit_cost :"unit_cost",
-    # "Your AWS currency column": "BillingCurrency",
-    # Add the remaining mappings
-}
+    "date" :"coc_date",    
+    "coc_time":"team",
+    "coc_service":"service",
+    "coc_region":"region",
+    "coc_resourceid":"resource_id",
+    "coc_environment":"environment",
+    "coc_instance":"instance_type",
+    "coc_usage_amount":"usage_amount",
+    "coc_unit_cost":"unit_cost",
+    "coc_cost":"cost",
+    "coc_months":"month"
+  }
 
 FINOPS_MAPPING = {
     # "Your Azure cost column": "BilledCost",

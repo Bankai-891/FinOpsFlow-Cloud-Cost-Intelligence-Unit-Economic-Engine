@@ -26,4 +26,61 @@ FINOPS_MAPPING = {
     # Add the remaining mappings
 }
 
+def standardize_dataset(file_name, mapping, provider):
+    
+    file_path = PROCESSED_DIR / file_name
+    df = pd.read_csv(file_path)
 
+    # Check that mapped source columns exist
+    missing = [
+        col for col in mapping
+        if col not in df.columns
+    ]
+
+    if missing:
+        raise ValueError(
+            f"Missing source columns in {file_name}: {missing}"
+        )
+
+    # Rename source columns to FOCUS names
+    df = df.rename(columns=mapping)
+
+    # Add provider information
+    df["ProviderName"] = provider
+
+    return df
+
+
+def normalize():
+
+    aws_data = standardize_dataset(
+        "cost_usage_cleaned.csv",
+        COST_USAGE_MAPPING,
+        "AWS"
+    )
+
+    azure_data = standardize_dataset(
+        "finops_data_cleaned.csv",
+        FINOPS_MAPPING,
+        "Azure"
+    )
+
+    # Combine standardized datasets
+    focus_data = pd.concat(
+        [aws_data, azure_data],
+        ignore_index=True,
+        sort=False
+    )
+
+    # Save combined dataset
+    focus_data.to_csv(OUTPUT_FILE, index=False)
+
+    print("FOCUS standardization completed!")
+    print("Total records:", len(focus_data))
+    print("Total columns:", len(focus_data.columns))
+    print("Saved to:", OUTPUT_FILE)
+
+
+if __name__ == "__main__":
+    normalize()
+    

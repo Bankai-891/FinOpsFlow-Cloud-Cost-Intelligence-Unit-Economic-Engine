@@ -21,9 +21,45 @@ COST_USAGE_MAPPING = {
   }
 
 FINOPS_MAPPING = {
-    # "Your Azure cost column": "BilledCost",
-    # "Your Azure currency column": "BillingCurrency",
-    # Add the remaining mappings
+    "fin_availibility":"AvailabilityZone",
+    "fin_billcost":"BilledCost",
+    "fin_billaccount":"BillingAccountName",
+    "fin_billingcurrency":"BillingCurrency",
+    "fin_billingperiod":"BillingPeriodEnd",
+    "fin_chargecategory":"ChargeCategory",
+    "fin_chargeclass":"ChargeClass",
+    "fin_chargeperiodend":"ChargePeriodEnd",
+    "fin_chargeperiodstart":"ChargePeriodStart",
+    "fin_commitmentdiscountcategory":"CommitmentDiscountCategory",
+    "fin_commitmentdiscountid":"CommitmentDiscountId",
+    "fin_commitmentdiscountname":"CommitmentDiscountName",
+    "fin_commitmentdiscounttype":"CommitmentDiscountType",
+    "fin_consumedquality":"ConsumedQuantity",
+    "fin_consumedunit":"ConsumedUnit",
+    "fin_contractedcost":"ContractedCost",
+    "fin_contractedunitprice":"ContractedUnitPrice",
+    "fin_effectivecost":"EffectiveCost",
+    "fin_invoiceissuename":"InvoiceIssuerName",
+    "fin_listcost":"ListCost",
+    "fin_listunitprice":"ListUnitPrice",
+    "fin_pricecategory":"PricingCategory",
+    "fin_pricingquality":"PricingQuantity",
+    "fin_pricingunit":"PricingUnit",
+    "fin_providename":"ProviderName",
+    "fin_publishername":"PublisherName",
+    "fin_regionid":"RegionId",
+    "fin_regionName":"RegionName",
+    "fin_resourced":"ResourceId",
+    "fin_resourcedName":"ResourceName",
+    "fin_ResourceType":"ResourceType",
+    "fin_Servicecategory":"ServiceCategory",
+    "fin_id":"Id",
+    "fin_Servicename":"ServiceName",
+    "fin_skuid":"SkuId",
+    "fin_Skupriceid":"SkuPriceId",
+    "fin_subaccuntid":"SubAccountId",
+    "fin_SubaccountName":"SubAccountName",
+    "fin_Tags":"Tags"
 }
 
 def standardize_dataset(file_name, mapping, provider):

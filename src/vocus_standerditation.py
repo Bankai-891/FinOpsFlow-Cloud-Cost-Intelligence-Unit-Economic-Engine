@@ -1,7 +1,7 @@
 import pandas as pd
 from pathlib import Path
 
-BASE_DIR =Path("d:\FinOpsFlow-Cloud-Cost-Intelligence-Unit-Economic-Engine\src\focus_standerditation.py").resolve().parents[1]
+BASE_DIR =Path("./FinOps/data/Processed")
 
 PROCESSED_DIR = BASE_DIR / "data" / "Processed"
 

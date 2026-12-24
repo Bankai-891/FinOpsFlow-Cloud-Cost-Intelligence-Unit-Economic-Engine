@@ -1,122 +1,72 @@
+
 import pandas as pd
-from pathlib import Path
 
-BASE_DIR =Path("./FinOps/data/Processed")
+# Read cleaned datasets
+aws_data = pd.read_csv(
+    "./FinOps/data/Processed/cost_usage_cleaned.csv"
+)
 
-PROCESSED_DIR = BASE_DIR / "data" / "Processed"
+finops_data = pd.read_csv(
+    "./FinOps/data/Processed/finops_cleaned.csv"
+)
 
-OUTPUT_FILE = PROCESSED_DIR / "cloud_costs_focus.csv"
-COST_USAGE_MAPPING = {
-    "date" :"coc_date",    
-    "coc_time":"team",
-    "coc_service":"service",
-    "coc_region":"region",
-    "coc_resourceid":"resource_id",
-    "coc_environment":"environment",
-    "coc_instance":"instance_type",
-    "coc_usage_amount":"usage_amount",
-    "coc_unit_cost":"unit_cost",
-    "coc_cost":"cost",
-    "coc_months":"month"
-  }
 
-FINOPS_MAPPING = {
-    "fin_availibility":"AvailabilityZone",
-    "fin_billcost":"BilledCost",
-    "fin_billaccount":"BillingAccountName",
-    "fin_billingcurrency":"BillingCurrency",
-    "fin_billingperiod":"BillingPeriodEnd",
-    "fin_chargecategory":"ChargeCategory",
-    "fin_chargeclass":"ChargeClass",
-    "fin_chargeperiodend":"ChargePeriodEnd",
-    "fin_chargeperiodstart":"ChargePeriodStart",
-    "fin_commitmentdiscountcategory":"CommitmentDiscountCategory",
-    "fin_commitmentdiscountid":"CommitmentDiscountId",
-    "fin_commitmentdiscountname":"CommitmentDiscountName",
-    "fin_commitmentdiscounttype":"CommitmentDiscountType",
-    "fin_consumedquality":"ConsumedQuantity",
-    "fin_consumedunit":"ConsumedUnit",
-    "fin_contractedcost":"ContractedCost",
-    "fin_contractedunitprice":"ContractedUnitPrice",
-    "fin_effectivecost":"EffectiveCost",
-    "fin_invoiceissuename":"InvoiceIssuerName",
-    "fin_listcost":"ListCost",
-    "fin_listunitprice":"ListUnitPrice",
-    "fin_pricecategory":"PricingCategory",
-    "fin_pricingquality":"PricingQuantity",
-    "fin_pricingunit":"PricingUnit",
-    "fin_providename":"ProviderName",
-    "fin_publishername":"PublisherName",
-    "fin_regionid":"RegionId",
-    "fin_regionName":"RegionName",
-    "fin_resourced":"ResourceId",
-    "fin_resourcedName":"ResourceName",
-    "fin_ResourceType":"ResourceType",
-    "fin_Servicecategory":"ServiceCategory",
-    "fin_id":"Id",
-    "fin_Servicename":"ServiceName",
-    "fin_skuid":"SkuId",
-    "fin_Skupriceid":"SkuPriceId",
-    "fin_subaccuntid":"SubAccountId",
-    "fin_SubaccountName":"SubAccountName",
-    "fin_Tags":"Tags"
+# Reusable standardization function
+def standardize_data(data, column_mapping):
+
+    # Rename columns into FOCUS format
+    data = data.rename(columns=column_mapping)
+
+    return data
+
+
+# Column mapping for custom cost usage dataset
+aws_mapping = {
+    "service": "ServiceName",
+    "region": "RegionName",
+    "resource_id": "ResourceId",
+    "usage_amount": "ConsumedQuantity",
+    "cost": "BilledCost"
 }
 
-def standardize_dataset(file_name, mapping, provider):
-    
-    file_path = PROCESSED_DIR / file_name
-    df = pd.read_csv(file_path)
 
-    # Check that mapped source columns exist
-    missing = [
-        col for col in mapping
-        if col not in df.columns
-    ]
-
-    if missing:
-        raise ValueError(
-            f"Missing source columns in {file_name}: {missing}"
-        )
-
-    # Rename source columns to FOCUS names
-    df = df.rename(columns=mapping)
-
-    # Add provider information
-    df["ProviderName"] = provider
-
-    return df
+# Standardize custom dataset
+aws_data = standardize_data(
+    aws_data,
+    aws_mapping
+)
 
 
-def normalize():
-
-    aws_data = standardize_dataset(
-        "cost_usage_cleaned.csv",
-        COST_USAGE_MAPPING,
-        "AWS"
-    )
-
-    azure_data = standardize_dataset(
-        "finops_data_cleaned.csv",
-        FINOPS_MAPPING,
-        "Azure"
-    )
-
-    # Combine standardized datasets
-    focus_data = pd.concat(
-        [aws_data, azure_data],
-        ignore_index=True,
-        sort=False
-    )
-
-    # Save combined dataset
-    focus_data.to_csv(OUTPUT_FILE, index=False)
-
-    print("FOCUS standardization completed!")
-    print("Total records:", len(focus_data))
-    print("Total columns:", len(focus_data.columns))
-    print("Saved to:", OUTPUT_FILE)
+# Preserve the existing FOCUS-style dataset
+# It already contains many standardized column names.
+finops_data = standardize_data(
+    finops_data,
+    {}
+)
 
 
-if __name__ == "__main__":
-    normalize()
-    
+# Combine both datasets
+focus_data = pd.concat(
+    [aws_data, finops_data],
+    ignore_index=True,
+    sort=False
+)
+
+
+# Save standardized dataset
+focus_data.to_csv(
+    "cloud_costs_focus.csv",
+    index=False
+)
+
+
+# Display results
+print("Standardization completed!")
+
+print("Total rows:", len(focus_data))
+
+print("\nFinal columns:")
+print(focus_data.columns.tolist())
+
+print("\nFirst 5 records:")
+print(focus_data.head())

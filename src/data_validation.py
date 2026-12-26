@@ -3,7 +3,7 @@ import pandas as pd
 
 # Load standardized dataset
 data = pd.read_csv(
-    "./FinOps/data/Processed/cloud_costs_focus.csv"
+    "./FinOps/data/Processed/focus_standardized.csv"
 )
 
 

@@ -99,6 +99,7 @@ def standardize_dataset(data, provider):
         ],
 
         "Region": [
+            "RegionName",
             "Region",
             "region",
             "AvailabilityZone"

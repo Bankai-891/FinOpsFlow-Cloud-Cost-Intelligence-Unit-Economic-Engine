@@ -28,6 +28,7 @@ def inspection():
     
     print("cost usage :")
     print(cost_usage.isnull().sum())
+    
     print(finops_data.isnull().sum())
     
     

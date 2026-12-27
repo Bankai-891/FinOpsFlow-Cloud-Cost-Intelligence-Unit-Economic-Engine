@@ -21,20 +21,6 @@ def data_cleaning():
     finops_data.fillna("Null")
     finops_data.to_csv("./FinOps/data/Processed/finops_cleaned.csv")
     
-    
-    # with open("./FinOps/data/raw/finops_data.csv", "r") as infile, open("finops_cleaned.csv", "w") as outfile:
-    #     for line in infile:
-    #         # Replaces two or more consecutive commas with a single comma
-    #         clean_line = re.sub(r",+", ",", line)
-    #         outfile.write(clean_line)
-
-
-    # with open("Finops/data/raw/cost_usage.csv", "r") as infile, open("cost_usage_cleaned.csv", "w") as outfile:
-    #     for line in infile:
-    #         # Replaces two or more consecutive commas with a single comma
-    #         clean_line = re.sub(r",+", ",", line)
-    #         outfile.write(clean_line)
-    # Remove extra consecutive commas from finops_data.csv
 
     with open("./FinOps/data/raw/finops_data.csv", "r", encoding="utf-8") as infile:
         content = infile.read()
@@ -45,7 +31,6 @@ def data_cleaning():
         outfile.write(clean_content)
 
 
-    # Remove extra consecutive commas from cost_usage.csv
 
     with open("./FinOps/data/raw/cost_usage.csv", "r", encoding="utf-8") as infile:
         content = infile.read()

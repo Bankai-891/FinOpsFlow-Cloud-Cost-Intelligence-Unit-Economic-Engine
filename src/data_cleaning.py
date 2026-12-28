@@ -15,7 +15,7 @@ def data_cleaning():
                    "PricingQuantity","PricingUnit","ProviderName","PublisherName","RegionName","ResourceName","ResourceType",
                    "ServiceCategory","ServiceName"]
     finops_data.sort_values(by=colomn_list, axis=0, ascending=True ,inplace=False ,kind='quicksort',na_position='last',ignore_index=False,key=None)
-    azure.drop(columns=["account_id","project_id","tags"])
+    azure.drop(columns=["account_id","project_id","tags"],inplace=True)
     column_list1 =["date","year","month","day","day_of_week","is_month_start","is_month_end","cloud_provider","environment","business_unit","department","cost_center","region","service","resource_type","usage_quantity","usage_unit","list_cost","savings_plan_coverage_pct","reserved_instance_coverage_pct","discount_rate_pct","discount_amount","net_cost","on_demand_cost","reserved_savings","savings_plan_savings","spot_savings","amortized_cost","forecast_monthly_cost","budget_amount","budget_utilization_pct","budget_status","cost_variance_7d_pct","cost_variance_30d_pct","anomaly_score","is_anomaly","currency"]
     azure.sort_values(by=column_list1, axis=0, ascending=True ,inplace=False ,kind='quicksort',na_position='last',ignore_index=False,key=None)
     finops_data.fillna("Null")

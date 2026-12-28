@@ -1,20 +1,20 @@
 import pandas as pd
 
-cost_usage = pd.read_csv("FinOps/data/raw/cost_usage.csv")
+azure = pd.read_csv("FinOps/data/raw/azure.csv")
 finops_data= pd.read_csv("FinOps/data/raw/finops_data.csv")
 
 def inspection():
     
     print("=="*25,"Inspection","=="*25)
     print("Shape:\n")
-    coloumn = cost_usage.shape
+    coloumn = azure.shape
     print("Row:",coloumn[0],"coloumn:",coloumn[1])
     coloumn1 = finops_data.shape
     print("Row:",coloumn1[0],"coloumn:",coloumn1[1])
 
     print("Data Types:")
     print("\ncost usage data type:")
-    Dt_cu =cost_usage.dtypes
+    Dt_cu =azure.dtypes
     print(Dt_cu)
 
     print("\nFinops data type:")
@@ -22,14 +22,14 @@ def inspection():
     print(Dt_fo)
     
     print("Remove duplicates:")
-    remove_duplicates =cost_usage.drop_duplicates().sum()
+    remove_duplicates =azure.drop_duplicates().sum()
     remove_duplicates1 =finops_data.drop_duplicates().sum()
     print("Cost Usage :",remove_duplicates ,"\nFinops data :",remove_duplicates1)
     
-    print("cost usage :")
-    print(cost_usage.isnull().sum())
-    
+    print("cost azure :")
     print(finops_data.isnull().sum())
+    print(azure.isnull().sum())
+    
     
     
 inspection()

@@ -27,9 +27,9 @@ import pandas as pd
 
 def standardize_dataset(data, provider):
     
-    data = data.copy()
+    # data = data.copy()
 
-    data.columns = data.columns.astype(str).str.strip()
+    # data.columns = data.columns.astype(str).str.strip()
 
     # Your existing FOCUS column mapping
     FOCUS_COLUMNS = [
@@ -54,12 +54,7 @@ def standardize_dataset(data, provider):
     "ChargeDescription",
     "InvoiceIssuer",
     "Publisher",
-    "environment", 
-    "instance_type", 
-    "usage_amount", 
-    "unit_cost",
-    "cost", 
-    "month"
+    
     ]
 
     # Keep your column_mapping dictionary here
@@ -70,25 +65,20 @@ def standardize_dataset(data, provider):
                         "BillingPeriodEnd": ["BillingPeriodEnd"],
                         "ChargePeriodStart": ["ChargePeriodStart"],
                         "ChargePeriodEnd": ["ChargePeriodEnd"],
-                        "BilledCost": ["BilledCost"],
+                        "BilledCost": ["BilledCost","cost"],
                         "EffectiveCost": ["EffectiveCost"],
                         "ConsumedQuantity": ["ConsumedQuantity"],
                         "ConsumedUnit": ["ConsumedUnit"],
-                        "Region": ["Region"],
-                        "ResourceId": ["ResourceId"],
+                        "Region": ["Region","region"],
+                        "ResourceId": ["ResourceId","resource_id"],
                         "ResourceName": ["ResourceName"],
-                        "ServiceName": ["ServiceName"],
+                        "ServiceName": ["ServiceName","service"],
                         "ServiceCategory": ["ServiceCategory"],
                         "ChargeCategory": ["ChargeCategory"],
                         "ChargeDescription": ["ChargeDescription"],
                         "InvoiceIssuer": ["InvoiceIssuer"],
                         "Publisher": ["Publisher", "Provider"],
-                        "environment":["enviroment"], 
-                        "instance_type":["instance_type"], 
-                        "usage_amount":["usage_amount"], 
-                        "unit_cost":["unit_cost"],
-                        "cost":["cost","Cost"], 
-                        "month":["months"]
+                        
     }
 
 
@@ -112,7 +102,6 @@ def standardize_dataset(data, provider):
 
     # Add provider name
     data["Provider"] = provider
-
     # Return original columns + standardized columns
     return data
 
@@ -130,7 +119,7 @@ final_data = pd.concat(
     [aws_standardized, azure_standardized],
     ignore_index=True
 )
-final_data = final_data.loc[:, ~final_data.columns.str.contains("^Unnamed")]
+
 
 final_data = pd.concat(
     [aws_standardized, azure_standardized],

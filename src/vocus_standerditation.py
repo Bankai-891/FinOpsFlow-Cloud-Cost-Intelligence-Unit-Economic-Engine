@@ -75,26 +75,28 @@ def standardize_dataset(data, provider):
     ]
 
     # Keep your column_mapping dictionary here
-    column_mapping = { "BillingAccountId": ["BillingAccountId",],
+    
+    column_mapping = {  "day":["day"],
+                        "BillingAccountId": ["BillingAccountId",],
                         "BillingAccountName": ["BillingAccountName"],
                         "BillingCurrency": ["BillingCurrency","currency"],
                         "BillingPeriodStart": ["BillingPeriodStart"],
                         "BillingPeriodEnd": ["BillingPeriodEnd"],
-                        "ChargePeriodStart": ["ChargePeriodStart"],
-                        "ChargePeriodEnd": ["ChargePeriodEnd"],
-                        "BilledCost": ["BilledCost","cost"],
+                        "ChargePeriodStart": ["is_month_start"],
+                        "ChargePeriodEnd": ["is_month_end"],
+                        "BilledCost": ["cost"],
                         "EffectiveCost": ["EffectiveCost"],
                         "ConsumedQuantity": ["ConsumedQuantity"],
-                        "ConsumedUnit": ["ConsumedUnit"],
-                        "Region": ["Region","region"],
-                        "ResourceId": ["ResourceId","resource_id"],
+                        "ConsumedUnit": ["business_unit","usage_unit"],
+                        "Region": ["region"],
+                        "ResourceId": ["resource_id"],
                         "ResourceName": ["ResourceName"],
                         "ServiceName": ["ServiceName","service"],
                         "ServiceCategory": ["ServiceCategory"],
                         "ChargeCategory": ["ChargeCategory"],
                         "ChargeDescription": ["ChargeDescription"],
-                        "InvoiceIssuer": ["InvoiceIssuer"],
-                        "Publisher": ["Publisher", "Provider","cloud_provider"],
+                        "InvoiceIssuer": ["cloud_provide"],
+                        "Publisher": ["cloud_provider"],
                         
     }
 
@@ -145,10 +147,9 @@ final_data = pd.concat(
 )
 final_data.to_csv(
     "./FinOps/data/Processed/focus_standardized.csv",
-    index=False,
-    na_rep="NULL")
+    index=False)
 print("FOCUS standardization completed!")
-# print(final_data.columns.to_list())
+print(final_data.columns.to_list())
 
 print("AWS original columns:")
 print(azure_data.columns.tolist())

@@ -1,4 +1,2 @@
 
-    # data = data.copy()
-
-    # data.columns = data.columns.astype(str).str.strip()
+#remove the columns and create a new file in processed folder

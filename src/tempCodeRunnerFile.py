@@ -1,2 +1,3 @@
-
-#remove the columns and create a new file in processed folder
+import pandas as pd
+finops =pd.read_csv("./FinOps/data/Processed/finops_cleaned.csv")
+azure=pd.read_csv("./FinOps/data/Processed/azure_cleaned.csv")

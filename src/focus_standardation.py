@@ -37,3 +37,13 @@ azure["ChargeCategory"] = "Usage"
 azure["BillingPeriodStart"]=azure["ChargePeriodStart"].dt.to_period("M").dt.to_timestamp()
 azure["BillingPeriodEnd"] =azure["BillingPeriodStart"] + pd.DateOffset(months=1)
 print(azure[["ChargeCategory", "BillingPeriodStart", "BillingPeriodEnd"]].head())
+
+azure["ProviderName"] = azure["ProviderName"].replace({"AWS" : "Microsoft","GCP":"Google Cloud"})
+azure["ServiceCategory"] = azure["ServiceName"].map({"Compute": "Compute", "Serverless": "Compute", "Container": "Compute",
+    "Storage": "Storage", "Database": "Databases",
+    "Networking": "Networking", "Analytics": "Analytics"})
+
+azure["ChargeFrequency"] = "Usage-Based"
+azure["ContractedCost"] = azure["ListCost"]
+
+print(azure["ServiceCategory"].value_counts(dropna=False))

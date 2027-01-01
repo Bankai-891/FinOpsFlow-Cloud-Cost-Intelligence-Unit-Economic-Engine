@@ -47,3 +47,13 @@ azure["ChargeFrequency"] = "Usage-Based"
 azure["ContractedCost"] = azure["ListCost"]
 
 print(azure["ServiceCategory"].value_counts(dropna=False))
+
+finops["BillingPeriodStart"] = pd.to_datetime(finops["BillingPeriodStart"], utc=True).dt.tz_localize(None)
+finops["BillingPeriodEnd"] = pd.to_datetime(finops["BillingPeriodEnd"], utc=True).dt.tz_localize(None)
+finops["ChargePeriodStart"] = pd.to_datetime(finops["ChargePeriodStart"], utc=True).dt.tz_localize(None)
+finops["ChargePeriodEnd"] = pd.to_datetime(finops["ChargePeriodEnd"], utc=True).dt.tz_localize(None)
+
+final = pd.concat([finops, azure], ignore_index=True)
+
+print(final.shape)
+print(final["ProviderName"].value_counts())

@@ -38,7 +38,7 @@ azure["BillingPeriodStart"]=azure["ChargePeriodStart"].dt.to_period("M").dt.to_t
 azure["BillingPeriodEnd"] =azure["BillingPeriodStart"] + pd.DateOffset(months=1)
 print(azure[["ChargeCategory", "BillingPeriodStart", "BillingPeriodEnd"]].head())
 
-azure["ProviderName"] = azure["ProviderName"].replace({"AWS" : "Microsoft","GCP":"Google Cloud"})
+azure["ProviderName"] = azure["ProviderName"].replace({"Azure" : "Microsoft","GCP":"Google Cloud"})
 azure["ServiceCategory"] = azure["ServiceName"].map({"Compute": "Compute", "Serverless": "Compute", "Container": "Compute",
     "Storage": "Storage", "Database": "Databases",
     "Networking": "Networking", "Analytics": "Analytics"})
@@ -57,3 +57,31 @@ final = pd.concat([finops, azure], ignore_index=True)
 
 print(final.shape)
 print(final["ProviderName"].value_counts())
+
+# 1. small fixes
+final["ChargeFrequency"] = final["ChargeFrequency"].replace("Usage-based", "Usage-Based")
+final["ListCost"] = final["ListCost"].fillna(final["BilledCost"])
+final["ServiceCategory"] = final["ServiceCategory"].fillna("Other")
+final["Tags"] = (final["Tags"].str.strip("{}")
+                 .str.replace('": "', "=", regex=False)
+                 .str.replace('", "', ";", regex=False)
+                 .str.strip('"'))
+
+# 2. the 43 FOCUS columns
+columns = """AvailabilityZone BilledCost BillingAccountId BillingAccountName BillingCurrency
+BillingPeriodEnd BillingPeriodStart ChargeCategory ChargeClass ChargeDescription ChargeFrequency
+ChargePeriodEnd ChargePeriodStart CommitmentDiscountCategory CommitmentDiscountId CommitmentDiscountName
+CommitmentDiscountStatus CommitmentDiscountType ConsumedQuantity ConsumedUnit ContractedCost
+ContractedUnitPrice EffectiveCost InvoiceIssuerName ListCost ListUnitPrice PricingCategory
+PricingQuantity PricingUnit ProviderName PublisherName RegionId RegionName ResourceId ResourceName
+ResourceType ServiceCategory ServiceName SkuId SkuPriceId SubAccountId SubAccountName Tags""".split()
+
+# 3. add your 3 extra columns, then keep only these
+final = final.rename(columns={"environment": "x_Environment",
+                              "department": "x_Department",
+                              "cost_center": "x_CostCenter"})
+final = final.reindex(columns=columns + ["x_Environment", "x_Department", "x_CostCenter"])
+
+# 4. save
+final.to_csv("./FinOps/data/Processed/focus_standardation.csv", index=False)
+print(final.shape)
